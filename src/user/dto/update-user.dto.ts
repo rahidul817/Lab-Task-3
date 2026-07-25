@@ -1,7 +1,8 @@
+import { IsIn } from 'class-validator';
+
 export class UpdateUserDto {
-  name?: string;
-  email?: string;
-  password?: string;
-  phone?: string;
-  gender?: string;
+  @IsIn(['active', 'inactive'], {
+    message: 'Status must be either active or inactive',
+  })
+  status: string;
 }

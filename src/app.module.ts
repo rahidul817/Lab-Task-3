@@ -1,11 +1,26 @@
 import { Module } from '@nestjs/common';
-import { TechnicianModule } from './technician/technician.module';
+import { TypeOrmModule } from '@nestjs/typeorm';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+
 import { UserModule } from './user/user.module';
 
 @Module({
-  imports: [TechnicianModule, UserModule],
+  imports: [
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: 'rahat15496',
+      database: 'chargehubEV',
+      autoLoadEntities: true,
+      synchronize: true,
+    }),
+
+    UserModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
